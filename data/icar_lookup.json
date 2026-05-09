@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "CIB&RC, ICAR-NIPHM, ICAR Telangana State Advisory 2023-24",
+    "last_updated": "2024-01-01",
+    "chemicals_count": 40
+  },
+  "banned_chemicals": [
+    "monocrotophos", "మోనోక్రోటోఫాస్", "monocrop",
+    "endosulfan", "ఎండోసల్ఫాన్",
+    "methyl parathion", "మిథైల్ పారాథయాన్",
+    "chlorpyrifos 50%", "క్లోర్పైరిఫాస్ 50",
+    "phosphamidon", "ఫాస్ఫమిడాన్",
+    "dimethoate 30%", "డైమిథోయేట్ 30",
+    "carbaryl 50%", "కార్బారిల్ 50",
+    "lindane", "లిండేన్",
+    "aldrin", "ఆల్డ్రిన్",
+    "ddt", "డి.డి.టి",
+    "heptachlor", "హెప్టాక్లోర్"
+  ],
+  "chemicals": {
+    "imidacloprid": {
+      "telugu_aliases": ["ఇమిడాక్లోప్రిడ్", "ఇమిడా", "imidacloprid", "confidor", "కాన్ఫిడర్", "admire", "అడ్మైర్"],
+      "max_dose_g_per_litre": 0.5,
+      "min_phi_days": 7,
+      "banned": false,
+      "crops": ["rice", "cotton", "groundnut", "chilli"],
+      "icar_advice_telugu": "ఇమిడాక్లోప్రిడ్ 17.8 SL ను 0.5 మి.లీ./లీటరు నీటిలో కలిపి పిచికారీ చేయండి. పంట కోతకు కనీసం 7 రోజుల ముందు పిచికారీ ఆపండి."
+    },
+    "chlorpyrifos": {
+      "telugu_aliases": ["క్లోర్పైరిఫాస్", "chlorpyrifos", "dursban", "డర్స్‌బాన్", "lorsban", "లార్స్‌బాన్"],
+      "max_dose_g_per_litre": 2.5,
+      "min_phi_days": 15,
+      "banned": false,
+      "crops": ["rice", "cotton", "maize", "soybean"],
+      "icar_advice_telugu": "క్లోర్పైరిఫాస్ 20 EC ను 2.5 మి.లీ./లీటరు నీటిలో కలిపి వాడండి. పంట కోతకు 15 రోజుల ముందు పిచికారీ నిలిపివేయండి."
+    },
+    "carbendazim": {
+      "telugu_aliases": ["కార్బెండాజిమ్", "carbendazim", "bavistin", "బావిస్టిన్"],
+      "max_dose_g_per_litre": 1.0,
+      "min_phi_days": 10,
+      "banned": false,
+      "crops": ["rice", "wheat", "groundnut", "cotton"],
+      "icar_advice_telugu": "కార్బెండాజిమ్ 50 WP ను 1 గ్రా./లీటరు నీటిలో కలిపి పిచికారీ చేయండి. ముఖ్యంగా మొవ్వు తెగులు నివారణకు సమర్థవంతంగా పనిచేస్తుంది."
+    },
+    "mancozeb": {
+      "telugu_aliases": ["మాంకోజెబ్", "mancozeb", "dithane m-45", "డైథేన్ M-45", "indofil", "ఇందోఫిల్"],
+      "max_dose_g_per_litre": 2.5,
+      "min_phi_days": 5,
+      "banned": false,
+      "crops": ["potato", "tomato", "groundnut", "grapes", "rice"],
+      "icar_advice_telugu": "మాంకోజెబ్ 75 WP ను 2.5 గ్రా./లీటరు నీటిలో కలిపి 10-15 రోజుల వ్యవధిలో పిచికారీ చేయండి."
+    },
+    "urea": {
+      "telugu_aliases": ["యూరియా", "urea"],
+      "max_dose_g_per_litre": null,
+      "min_phi_days": null,
+      "banned": false,
+      "crops": ["rice", "wheat", "maize", "cotton", "all"],
+      "max_dose_kg_per_acre": {
+        "rice": 50,
+        "cotton": 40,
+        "maize": 45,
+        "groundnut": 15,
+        "wheat": 40
+      },
+      "icar_advice_telugu": "యూరియాను సిఫార్సు చేసిన మోతాదులో విభజించి వేయండి. వరికి మొత్తం 50 కి.గ్రా./ఎకరాకు మించకుండా 3 దఫాలుగా వేయండి: నాట్లు వేసిన 15 రోజులకు, 30 రోజులకు మరియు పూత దశలో."
+    },
+    "dap": {
+      "telugu_aliases": ["డి.ఎ.పి", "dap", "di-ammonium phosphate", "diammonium phosphate"],
+      "max_dose_g_per_litre": null,
+      "min_phi_days": null,
+      "banned": false,
+      "crops": ["all"],
+      "max_dose_kg_per_acre": {
+        "rice": 25,
+        "cotton": 25,
+        "maize": 25,
+        "groundnut": 20,
+        "wheat": 25
+      },
+      "icar_advice_telugu": "DAP ను విత్తనాలు వేసే సమయంలో లేదా నాట్లు వేసే ముందు వేయండి. ఎకరాకు 25 కి.గ్రా. మించకుండా వాడండి."
+    },
+    "lambda_cyhalothrin": {
+      "telugu_aliases": ["లాంబ్డా సైహలోత్రిన్", "lambda cyhalothrin", "karate", "కరాటే", "warrior"],
+      "max_dose_g_per_litre": 0.6,
+      "min_phi_days": 14,
+      "banned": false,
+      "crops": ["cotton", "rice", "soybean", "groundnut"],
+      "icar_advice_telugu": "లాంబ్డా సైహలోత్రిన్ 5 EC ను 0.6 మి.లీ./లీటరు నీటిలో కలిపి పిచికారీ చేయండి. మేఘావృతమైన సమయంలో వాడకండి."
+    },
+    "thiamethoxam": {
+      "telugu_aliases": ["థయమెథాక్సమ్", "thiamethoxam", "actara", "ఆక్టారా", "cruiser"],
+      "max_dose_g_per_litre": 0.5,
+      "min_phi_days": 7,
+      "banned": false,
+      "crops": ["cotton", "rice", "vegetables"],
+      "icar_advice_telugu": "థయమెథాక్సమ్ 25 WG ను 0.5 గ్రా./లీటరు నీటిలో కలిపి పిచికారీ చేయండి. తేనెటీగలకు హాని కాబట్టి పూత దశలో వాడకండి."
+    },
+    "glyphosate": {
+      "telugu_aliases": ["గ్లైఫోసేట్", "glyphosate", "roundup", "రౌండప్"],
+      "max_dose_g_per_litre": 10.0,
+      "min_phi_days": null,
+      "banned": false,
+      "crops": ["non-crop areas", "orchard"],
+      "icar_advice_telugu": "గ్లైఫోసేట్ 41% SL ను 10 మి.లీ./లీటరు నీటిలో కలిపి కలుపు మొక్కలపై మాత్రమే నేరుగా పిచికారీ చేయండి. పంట మొక్కలకు తగలకుండా జాగ్రత్తపడండి."
+    },
+    "acetamiprid": {
+      "telugu_aliases": ["ఎసిటామిప్రిడ్", "acetamiprid", "mospilan", "మోస్పిలాన్"],
+      "max_dose_g_per_litre": 0.4,
+      "min_phi_days": 10,
+      "banned": false,
+      "crops": ["cotton", "vegetables", "fruits"],
+      "icar_advice_telugu": "ఎసిటామిప్రిడ్ 20 SP ను 0.4 గ్రా./లీటరు నీటిలో కలిపి రసం పీల్చే పురుగుల నివారణకు వాడండి."
+    },
+    "propiconazole": {
+      "telugu_aliases": ["ప్రొపికొనజోల్", "propiconazole", "tilt", "టిల్ట్"],
+      "max_dose_g_per_litre": 1.0,
+      "min_phi_days": 14,
+      "banned": false,
+      "crops": ["rice", "wheat", "groundnut"],
+      "icar_advice_telugu": "ప్రొపికొనజోల్ 25 EC ను 1 మి.లీ./లీటరు నీటిలో కలిపి ఆకు మరక తెగులు నివారణకు పిచికారీ చేయండి."
+    },
+    "tricyclazole": {
+      "telugu_aliases": ["ట్రైసైక్లజోల్", "tricyclazole", "beam", "బీమ్"],
+      "max_dose_g_per_litre": 0.6,
+      "min_phi_days": 7,
+      "banned": false,
+      "crops": ["rice"],
+      "icar_advice_telugu": "ట్రైసైక్లజోల్ 75 WP ను 0.6 గ్రా./లీটరు నీటిలో కలిపి వరిలో వాలు తెగులు నివారణకు వాడండి."
+    },
+    "emamectin_benzoate": {
+      "telugu_aliases": ["ఎమాక్టిన్", "emamectin", "emamectin benzoate", "proclaim", "ప్రోక్లెయిమ్"],
+      "max_dose_g_per_litre": 0.4,
+      "min_phi_days": 5,
+      "banned": false,
+      "crops": ["cotton", "vegetables", "rice"],
+      "icar_advice_telugu": "ఎమాక్టిన్ బెంజోయేట్ 5 SG ను 0.4 గ్రా./లీటరు నీటిలో కలిపి పొగాకు లద్దె పురుగు మరియు గులాబీ రంగు లద్దె పురుగు నివారణకు వాడండి."
+    },
+    "cypermethrin": {
+      "telugu_aliases": ["సైపర్మెత్రిన్", "cypermethrin", "ripcord", "రిప్‌కార్డ్"],
+      "max_dose_g_per_litre": 1.0,
+      "min_phi_days": 7,
+      "banned": false,
+      "crops": ["cotton", "vegetables", "groundnut"],
+      "icar_advice_telugu": "సైపర్మెత్రిన్ 10 EC ను 1 మి.లీ./లీటరు నీటిలో కలిపి లద్దె పురుగులు మరియు కాండం తొలిచే పురుగుల నివారణకు వాడండి."
+    },
+    "copper_oxychloride": {
+      "telugu_aliases": ["కాపర్ ఆక్సీక్లోరైడ్", "copper oxychloride", "blitox", "బ్లీటాక్స్", "fytolan"],
+      "max_dose_g_per_litre": 3.0,
+      "min_phi_days": 5,
+      "banned": false,
+      "crops": ["tomato", "potato", "grapes", "chilli", "rice"],
+      "icar_advice_telugu": "కాపర్ ఆక్సీక్లోరైడ్ 50 WP ను 3 గ్రా./లీటరు నీటిలో కలిపి బ్యాక్టీరియా మరియు శిలీంధ్ర తెగుళ్ళ నివారణకు వాడండి."
+    },
+    "hexaconazole": {
+      "telugu_aliases": ["హెక్సాకొనజోల్", "hexaconazole", "anvil", "ఆన్విల్", "contaf"],
+      "max_dose_g_per_litre": 2.0,
+      "min_phi_days": 14,
+      "banned": false,
+      "crops": ["rice", "groundnut", "coffee"],
+      "icar_advice_telugu": "హెక్సాకొనజోల్ 5 EC ను 2 మి.లీ./లీటరు నీటిలో కలిపి వరిలో నల్ల తెగులు నివারణకు వాడండి."
+    },
+    "spinosad": {
+      "telugu_aliases": ["స్పినోసాడ్", "spinosad", "tracer", "ట్రేసర్", "success"],
+      "max_dose_g_per_litre": 0.5,
+      "min_phi_days": 4,
+      "banned": false,
+      "crops": ["cotton", "vegetables", "fruit crops"],
+      "icar_advice_telugu": "స్పినోసాడ్ 45 SC ను 0.5 మి.లీ./లీటరు నీటిలో కలిపి వాడండి. తేనెటీగలు చురుగ్గా ఉన్నప్పుడు వాడకుండా జాగ్రత్తపడండి."
+    },
+    "buprofezin": {
+      "telugu_aliases": ["బుప్రోఫెజిన్", "buprofezin", "applaud", "అప్లాడ్"],
+      "max_dose_g_per_litre": 1.25,
+      "min_phi_days": 14,
+      "banned": false,
+      "crops": ["rice", "cotton", "vegetables"],
+      "icar_advice_telugu": "బుప్రోఫెజిన్ 25 SC ను 1.25 మి.లీ./లీటరు నీటిలో కలిపి తెల్లదోమ మరియు గోధుమ రంగు ప్లాంట్ హాపర్ నివారణకు వాడండి."
+    },
+    "validamycin": {
+      "telugu_aliases": ["వేలిడమైసిన్", "validamycin", "sheathmar", "షీత్‌మార్"],
+      "max_dose_g_per_litre": 2.5,
+      "min_phi_days": 3,
+      "banned": false,
+      "crops": ["rice"],
+      "icar_advice_telugu": "వేలిడమైసిన్ 3 L ను 2.5 మి.లీ./లీటరు నీటిలో కలిపి వరిలో కాండం కుళ్ళు తెగులు నివారణకు వాడండి."
+    },
+    "azoxystrobin": {
+      "telugu_aliases": ["అజాక్సీస్ట్రోబిన్", "azoxystrobin", "amistar", "ఎమిస్టార్"],
+      "max_dose_g_per_litre": 1.0,
+      "min_phi_days": 7,
+      "banned": false,
+      "crops": ["rice", "wheat", "vegetables", "grapes"],
+      "icar_advice_telugu": "అజాక్సీస్ట్రోబిన్ 23 SC ను 1 మి.లీ./లీటరు నీటిలో కలిపి ఆకు మచ్చ తెగులు మరియు వాలు తెగులు నివారణకు వాడండి."
+    }
+  },
+  "fertilizer_schedules": {
+    "paddy": {
+      "telugu_name": "వరి",
+      "recommended_npk_kg_per_acre": {"N": 50, "P": 25, "K": 25},
+      "icar_advice_telugu": "వరిలో ఎకరాకు 50 కి.గ్రా. నత్రజని, 25 కి.గ్రా. భాస్వరం, 25 కి.గ్రా. పొటాష్ వేయాలి. నత్రజనిని 3 దఫాలుగా వేయాలి."
+    },
+    "cotton": {
+      "telugu_name": "పత్తి",
+      "recommended_npk_kg_per_acre": {"N": 40, "P": 20, "K": 20},
+      "icar_advice_telugu": "పత్తిలో ఎకరాకు 40 కి.గ్రా. నత్రజని, 20 కి.గ్రా. భాస్వరం, 20 కి.గ్రా. పొటాష్ వేయాలి."
+    },
+    "groundnut": {
+      "telugu_name": "వేరుశనగ",
+      "recommended_npk_kg_per_acre": {"N": 10, "P": 20, "K": 20},
+      "icar_advice_telugu": "వేరుశనగలో ఎకరాకు 10 కి.గ్రా. నత్రజని, 20 కి.గ్రా. భాస్వరం, 20 కి.గ్రా. పొటాష్ వేయాలి. జిప్సమ్ 100 కి.గ్రా. వేయడం తప్పనిసరి."
+    },
+    "maize": {
+      "telugu_name": "మొక్కజొన్న",
+      "recommended_npk_kg_per_acre": {"N": 45, "P": 22, "K": 22},
+      "icar_advice_telugu": "మొక్కజొన్నలో ఎకరాకు 45 కి.గ్రా. నత్రజని, 22 కి.గ్రా. భాస్వరం, 22 కి.గ్రా. పొటాష్ వేయాలి."
+    }
+  }
+}

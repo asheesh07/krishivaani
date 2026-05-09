@@ -1,0 +1,92 @@
+{
+  "n_queries": 5,
+  "runs_per_query": 1,
+  "include_tts": false,
+  "total_requests": 5,
+  "end_to_end": {
+    "p50_s": 0.018,
+    "p95_s": 0.158,
+    "p99_s": 0.158,
+    "mean_s": 0.045,
+    "min_s": 0.009,
+    "max_s": 0.158
+  },
+  "target_met_fraction": 1.0,
+  "per_query": [
+    {
+      "query": "నా వరి పంటకు ఏ ఎరువు వాడాలి?",
+      "mean_s": 0.158,
+      "runs": 1
+    },
+    {
+      "query": "పత్తిలో గులాబీ రంగు లద్దె పురుగు ఎలా నివారించాలి?",
+      "mean_s": 0.017,
+      "runs": 1
+    },
+    {
+      "query": "మొక్కజొన్నకు నీరు ఎప్పుడు పెట్టాలి?",
+      "mean_s": 0.009,
+      "runs": 1
+    },
+    {
+      "query": "వేరుశనగకు urea ఎంత వేయాలి?",
+      "mean_s": 0.021,
+      "runs": 1
+    },
+    {
+      "query": "వరి ఆకులు పసుపు రంగులో ఉన్నాయి, ఏ తెగులు?",
+      "mean_s": 0.018,
+      "runs": 1
+    }
+  ],
+  "all_results": [
+    {
+      "query": "నా వరి పంటకు ఏ ఎరువు వాడాలి?",
+      "total_s": 0.158,
+      "query_type": "QueryType.FERTILIZER",
+      "has_audio": false,
+      "errors": [
+        "[WARNING] llm: [Errno 8] nodename nor servname provided, or not known"
+      ],
+      "query_idx": 0,
+      "run": 0
+    },
+    {
+      "query": "పత్తిలో గులాబీ రంగు లద్దె పురుగు ఎలా నివ",
+      "total_s": 0.017,
+      "query_type": "QueryType.DISEASE",
+      "has_audio": false,
+      "errors": [],
+      "query_idx": 1,
+      "run": 0
+    },
+    {
+      "query": "మొక్కజొన్నకు నీరు ఎప్పుడు పెట్టాలి?",
+      "total_s": 0.009,
+      "query_type": "QueryType.IRRIGATION",
+      "has_audio": false,
+      "errors": [],
+      "query_idx": 2,
+      "run": 0
+    },
+    {
+      "query": "వేరుశనగకు urea ఎంత వేయాలి?",
+      "total_s": 0.021,
+      "query_type": "QueryType.FERTILIZER",
+      "has_audio": false,
+      "errors": [],
+      "query_idx": 3,
+      "run": 0
+    },
+    {
+      "query": "వరి ఆకులు పసుపు రంగులో ఉన్నాయి, ఏ తెగులు",
+      "total_s": 0.018,
+      "query_type": "QueryType.DISEASE",
+      "has_audio": false,
+      "errors": [],
+      "query_idx": 4,
+      "run": 0
+    }
+  ],
+  "timestamp": "2026-05-07 15:16:37"
+}

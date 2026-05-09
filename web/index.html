@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiVaani — కృషివాణి</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Noto Sans Telugu, Arial, sans-serif;
+      background: #0f2e1a;
+      color: #e8f5e9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px;
+    }
+
+    header { text-align: center; }
+    h1 { font-size: 2rem; color: #81c784; }
+    p.tagline { font-size: 0.95rem; color: #a5d6a7; margin-top: 6px; }
+
+    #mic-btn {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: #2e7d32; border: 4px solid #81c784;
+      color: #fff; font-size: 2.5rem; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #mic-btn.recording { background: #c62828; border-color: #ef9a9a; animation: pulse 1s infinite; }
+    #mic-btn:active { transform: scale(0.96); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198,40,40,0.5); }
+      50%       { box-shadow: 0 0 0 14px rgba(198,40,40,0); }
+    }
+
+    #status { font-size: 1rem; color: #a5d6a7; min-height: 1.4em; text-align: center; }
+
+    #transcript, #response {
+      width: 100%; max-width: 520px;
+      background: #1b3a22; border-radius: 10px;
+      padding: 14px 16px; font-size: 0.95rem; line-height: 1.6;
+      min-height: 52px;
+    }
+    label { font-size: 0.8rem; color: #81c784; display: block; margin-bottom: 4px; }
+
+    #session-info { font-size: 0.75rem; color: #558b2f; }
+
+    audio { width: 100%; max-width: 520px; margin-top: 4px; }
+
+    #warning {
+      display: none; padding: 10px 14px; border-radius: 8px;
+      background: #7f1d1d; color: #fca5a5; font-size: 0.88rem;
+      max-width: 520px; width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌾 కృషివాణి</h1>
+    <p class="tagline">తెలుగు రైతులకు వ్యవసాయ సలహా — మీ గొంతు మాత్రమే చాలు</p>
+  </header>
+
+  <button id="mic-btn" title="Press to speak">🎤</button>
+
+  <p id="status">పట్టుకోండి మరియు మాట్లాడండి (hold to speak)</p>
+
+  <div id="warning"></div>
+
+  <div style="width:100%;max-width:520px">
+    <label>మీరు అడిగింది (transcript)</label>
+    <div id="transcript">—</div>
+  </div>
+
+  <div style="width:100%;max-width:520px">
+    <label>కృషివాణి సలహా (response)</label>
+    <div id="response">—</div>
+    <audio id="audio-player" controls style="display:none"></audio>
+  </div>
+
+  <p id="session-info"></p>
+
+<script>
+const API_BASE = "";   // same origin
+const SAMPLE_RATE = 16000;
+let sessionId = null;
+let audioCtx = null;
+let mediaStream = null;
+let scriptProcessor = null;
+let pcmChunks = [];
+let recording = false;
+
+const micBtn    = document.getElementById("mic-btn");
+const statusEl  = document.getElementById("status");
+const transcEl  = document.getElementById("transcript");
+const responseEl= document.getElementById("response");
+const audioEl   = document.getElementById("audio-player");
+const warningEl = document.getElementById("warning");
+const sessionEl = document.getElementById("session-info");
+
+micBtn.addEventListener("mousedown",  startRecording);
+micBtn.addEventListener("touchstart", e => { e.preventDefault(); startRecording(); });
+micBtn.addEventListener("mouseup",    stopRecording);
+micBtn.addEventListener("touchend",   stopRecording);
+
+async function startRecording() {
+  if (recording) return;
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx = new AudioContext({ sampleRate: SAMPLE_RATE });
+    const source = audioCtx.createMediaStreamSource(mediaStream);
+    // bufferSize 4096 ~ 256ms chunks at 16kHz
+    scriptProcessor = audioCtx.createScriptProcessor(4096, 1, 1);
+    pcmChunks = [];
+    scriptProcessor.onaudioprocess = e => {
+      if (!recording) return;
+      // copy float32 samples
+      const data = e.inputBuffer.getChannelData(0);
+      pcmChunks.push(new Float32Array(data));
+    };
+    source.connect(scriptProcessor);
+    scriptProcessor.connect(audioCtx.destination);
+    recording = true;
+    micBtn.classList.add("recording");
+    statusEl.textContent = "🔴 రికార్డింగ్ జరుగుతోంది... (recording)";
+    warningEl.style.display = "none";
+  } catch (err) {
+    setStatus("❌ Microphone access denied: " + err.message);
+  }
+}
+
+async function stopRecording() {
+  if (!recording) return;
+  recording = false;
+  micBtn.classList.remove("recording");
+  statusEl.textContent = "⏳ పంపిస్తున్నారు... (sending)";
+
+  // Tear down audio graph
+  if (scriptProcessor) { scriptProcessor.disconnect(); scriptProcessor = null; }
+  if (audioCtx)        { await audioCtx.close(); audioCtx = null; }
+  if (mediaStream)     { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+
+  // Merge all PCM chunks
+  const totalLen = pcmChunks.reduce((s, c) => s + c.length, 0);
+  const merged = new Float32Array(totalLen);
+  let offset = 0;
+  for (const chunk of pcmChunks) { merged.set(chunk, offset); offset += chunk.length; }
+
+  const wavBlob = encodeWav(merged, SAMPLE_RATE);
+  await sendAudio(wavBlob);
+}
+
+// Build a proper 16-bit PCM WAV blob from Float32Array samples
+function encodeWav(samples, sampleRate) {
+  const numSamples = samples.length;
+  const buffer = new ArrayBuffer(44 + numSamples * 2);
+  const view = new DataView(buffer);
+
+  function writeStr(offset, str) {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  }
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+
+  writeStr(0, "RIFF");
+  view.setUint32(4,  36 + numSamples * 2, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);          // chunk size
+  view.setUint16(20, 1,  true);          // PCM
+  view.setUint16(22, 1,  true);          // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true); // byte rate
+  view.setUint16(32, 2,  true);          // block align
+  view.setUint16(34, 16, true);          // bits per sample
+  writeStr(36, "data");
+  view.setUint32(40, numSamples * 2, true);
+
+  let pos = 44;
+  for (let i = 0; i < numSamples; i++) {
+    view.setInt16(pos, clamp(samples[i]) * 0x7FFF, true);
+    pos += 2;
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
+async function sendAudio(blob) {
+  const form = new FormData();
+  form.append("file", blob, "query.wav");
+  if (sessionId) form.append("session_id", sessionId);
+
+  try {
+    const res = await fetch(`${API_BASE}/chat/voice${sessionId ? "?session_id=" + sessionId : ""}`, {
+      method: "POST",
+      body: form,
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      const detail = err.detail || JSON.stringify(err);
+
+      // Check if text_response is present (TTS failed but text is available)
+      if (err.text_response) {
+        responseEl.textContent = err.text_response;
+      }
+      showWarning("Server error: " + (typeof detail === "string" ? detail : JSON.stringify(detail)));
+      setStatus("మళ్ళీ ప్రయత్నించండి (try again)");
+      return;
+    }
+
+    // Extract session id from Content-Disposition filename if header accessible
+    const wavBlob = await res.blob();
+    const url = URL.createObjectURL(wavBlob);
+    audioEl.src = url;
+    audioEl.style.display = "block";
+    audioEl.play();
+    setStatus("✅ సమాధానం వచ్చింది (response received)");
+
+    // Also try text endpoint for transcript display
+    await refreshTranscript();
+
+  } catch (err) {
+    showWarning("Network error: " + err.message);
+    setStatus("మళ్ళీ ప్రయత్నించండి (try again)");
+  }
+}
+
+async function refreshTranscript() {
+  // If no session yet, skip
+  if (!sessionId) return;
+  try {
+    const res = await fetch(`${API_BASE}/session/${sessionId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const turns = data.turns || [];
+    if (turns.length >= 2) {
+      const last = turns.slice(-2);
+      transcEl.textContent  = last.find(t => t.role === "user")?.content || "—";
+      responseEl.textContent = last.find(t => t.role === "assistant")?.content || "—";
+    } else if (turns.length === 1) {
+      transcEl.textContent = turns[0].content || "—";
+    }
+  } catch (_) {}
+}
+
+function showWarning(msg) {
+  warningEl.textContent = msg;
+  warningEl.style.display = "block";
+}
+
+function setStatus(msg) {
+  statusEl.textContent = msg;
+}
+
+// Show tip
+setTimeout(() => {
+  if (statusEl.textContent.includes("hold")) {
+    setStatus("🎤 నొక్కి పట్టుకోండి, మీ ప్రశ్న అడగండి, తర్వాత వదలండి");
+  }
+}, 2000);
+</script>
+</body>
+</html>
